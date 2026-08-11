@@ -70,10 +70,11 @@
     }
 
     .half {
-      flex: 1;
-      min-width: 50%;
+      flex: 1 1 50%;
+      min-width: 0;
       box-sizing: border-box;
       padding: 16px;
+      min-height: 700px;
     }
 
     .green-bg {
@@ -188,6 +189,11 @@
       transform: translateY(-2px);
     }
 
+    /* ----- Publication titles (same maroon as the button above) ----- */
+    .pub-title {
+      color: #800000;
+    }
+
     /* ----- Scroll-down indicator (bottom-right) ----- */
     .scroll-indicator {
       position: fixed;
@@ -229,6 +235,83 @@
       0%, 100% { transform: translateY(0); }
       50%      { transform: translateY(-8px); }
     }
+
+    /* ----- Spacing between the tool entries in the dark panel ----- */
+    .tool {
+      margin: 40px 0;
+    }
+
+    /* ----- Narrow screens / mobile ----- */
+    @media (max-width: 900px) {
+      /* Stack the two panels: photo block first, tools block second */
+      .row {
+        flex-direction: column;
+      }
+
+      /* Each panel is as tall as its content, so nothing spills out */
+      .half {
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 0;
+      }
+
+      .section {
+        padding: 20px 12px;
+      }
+
+      /* Social icons drop into a row under the photo instead of overlapping it */
+      .picture-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        width: 62%;
+        max-width: 240px;
+      }
+
+      .profile-pic {
+        flex: 0 0 100%;
+      }
+
+      .social-icon {
+        position: static;
+        transform: none;
+        width: 48px;
+        height: 48px;
+      }
+
+      .social-icon:hover {
+        transform: scale(1.1);
+      }
+
+      /* Publications sit right below the tools here, so the jump button is redundant */
+      .publications-cta {
+        display: none;
+      }
+
+      .tool {
+        margin: 26px 0;
+      }
+
+      .contact-section {
+        padding: 24px 12px;
+      }
+
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.15rem; }
+
+      .button,
+      .maroon-btn {
+        padding: 13px 24px;
+      }
+
+      .scroll-indicator {
+        right: 14px;
+        bottom: 14px;
+        width: 48px;
+        height: 48px;
+      }
+    }
   </style>
 </head>
 
@@ -236,7 +319,7 @@
 
   <!-- First Grid: About -->
   <div class="row">
-    <div class="half green-bg" style="height:700px">
+    <div class="half green-bg">
       <div class="section">
         <h1>Andrea Darù, PhD</h1>
         <div class="picture-wrapper">
@@ -266,130 +349,137 @@
       </div>
     </div>
 
-<div class="half black-bg" style="height:700px">
-<div class="section center">
+    <div class="half black-bg">
+      <div class="section center">
         <h1>Try the tools I develop:</h1>
-<br> </br>
-        <h2>MOF topology prediction</h2>
-        <a href="https://rationaldesign.pythonanywhere.com/" target="_blank" class="button">Click here!</a>
-<br> </br>
-        <h2>MOF/COF synthesis and feature ChatBot</h2>
-        <a href="https://www.darumofspace.xyz/" target="_blank" class="button">Click here!</a>
-<br> </br>
-        <h2>See my publications</h2>
-        <a href="#publications" class="maroon-btn">Jump to publications &#8595;</a>
-</div>
-</div>
+
+        <div class="tool">
+          <h2>MOF topology prediction</h2>
+          <a href="https://rationaldesign.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" class="button">Click here!</a>
+        </div>
+
+        <div class="tool">
+          <h2>MOF/COF synthesis and feature ChatBot</h2>
+          <a href="https://www.darumofspace.xyz/" target="_blank" rel="noopener noreferrer" class="button">Click here!</a>
+        </div>
+
+        <div class="tool publications-cta">
+          <h2>See my publications</h2>
+          <a href="#publications" class="maroon-btn">Jump to publications &#8595;</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Publications -->
   <div class="contact-section" id="publications">
     <h1>Publications</h1>
 
 <p><a href="https://doi.org/10.1021/jacs.6c11639" target="_blank" rel="noopener noreferrer" style="color:black;">
-Behera, B. K.; Zheng, X.; Xie, H.; <strong>Darù, A.*</strong>; Zangeneh, D.; Patawah, B.; Maurya, M.; Doughan, I.; Kong, X.; Lata, N. P.; Sarkar, A. M.; Hofmann, J.; Kumar, A. S.; Kunstelj, Š.; Bryant, J. T.; Delferro, M.; Wuttig, A.; Chapman, K. W.; Segre, C.; Klie, R. F.; Getman, R. B.; Farha, O. K.; Gagliardi, L.; Glusac, K. D. Electrocatalytic Hydrogenation with Nanoparticles Derived from a Cobalt Metal–Organic Framework. <h style="color:green;"><i>J. Am. Chem. Soc. </i> <strong>2026</strong>.</a></h></p>
+Behera, B. K.; Zheng, X.; Xie, H.; <strong>Darù, A.*</strong>; Zangeneh, D.; Patawah, B.; Maurya, M.; Doughan, I.; Kong, X.; Lata, N. P.; Sarkar, A. M.; Hofmann, J.; Kumar, A. S.; Kunstelj, Š.; Bryant, J. T.; Delferro, M.; Wuttig, A.; Chapman, K. W.; Segre, C.; Klie, R. F.; Getman, R. B.; Farha, O. K.; Gagliardi, L.; Glusac, K. D. <span class="pub-title">Electrocatalytic Hydrogenation with Nanoparticles Derived from a Cobalt Metal–Organic Framework.</span> <h style="color:green;"><i>J. Am. Chem. Soc. </i> <strong>2026</strong>.</a></h></p>
     
 <p><a href="https://doi.org/10.1021/jacs.6c07479" target="_blank" rel="noopener noreferrer" style="color:black;">
-<strong>Darù, A.*</strong>; Ling, J.; Wang. X.; Magdalenski, J. S.; Xie, H.; Farha, O. K.; Delferro, M.*; Anderson, J. S.*; Gagliardi, L.* A End-to-end discovery of MOFs for ambient CH4 adsorption.
+<strong>Darù, A.*</strong>; Ling, J.; Wang. X.; Magdalenski, J. S.; Xie, H.; Farha, O. K.; Delferro, M.*; Anderson, J. S.*; Gagliardi, L.* <span class="pub-title">End-to-end discovery of MOFs for ambient CH4 adsorption.</span>
 <h style="color:green;"><i>J. Am. Chem. Soc. </i> <strong>2026</strong>.</a></h></p>
     
 <p><a href="https://onlinelibrary.wiley.com/doi/10.1002/smll.73636" target="_blank" rel="noopener noreferrer" style="color:black;">
-Tittel, J.; Knechtel, F.; Zaremba, O.; <strong>Darù, A.</strong>; Andreo, J.; Gagliardi, L.; Wuttke, S.; Ploetz, E.* Unraveling Water Sorption in Single-Crystal MOFs: Insights from Spectroscopy and Modeling on the Role of Structure, Composition, and Guest Molecules. 
+Tittel, J.; Knechtel, F.; Zaremba, O.; <strong>Darù, A.</strong>; Andreo, J.; Gagliardi, L.; Wuttke, S.; Ploetz, E.* <span class="pub-title">Unraveling Water Sorption in Single-Crystal MOFs: Insights from Spectroscopy and Modeling on the Role of Structure, Composition, and Guest Molecules.</span> 
 <h style="color:green;"><i>Small</i> <strong>2026</strong> e73636.</a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/10.1021/jacs.5c23180" target="_blank" rel="noopener noreferrer" style="color:black;">
-Le, L. N. V.; <strong>Darù, A.</strong>; Kunstelj, S.; Wuttig, A.; Gagliardi, L.; Anderson, J. S.* Direct CO2 Reduction to CO with an Fe4S4-Based Coordination Polymer.
+Le, L. N. V.; <strong>Darù, A.</strong>; Kunstelj, S.; Wuttig, A.; Gagliardi, L.; Anderson, J. S.* <span class="pub-title">Direct CO2 Reduction to CO with an Fe4S4-Based Coordination Polymer.</span>
 <h style="color:green;"><i>J. Am. Chem. Soc.</i> <strong>2026</strong>.</a></h></p>
     
 <p><a href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202414617" target="_blank" rel="noopener noreferrer" style="color:black;">
-<strong>Darù, A.*</strong>; Anderson, J. S.; Proserpio, D. M.; Gagliardi, L.* Symmetry is the key to the design of reticular frameworks.
+<strong>Darù, A.*</strong>; Anderson, J. S.; Proserpio, D. M.; Gagliardi, L.* <span class="pub-title">Symmetry is the key to the design of reticular frameworks.</span>
 <h style="color:green;"><i>Adv. Mater.</i> <strong>2025</strong>, 2414617.</a></h></p>
 
 <p><a href="https://pubs.rsc.org/en/content/articlelanding/2025/sc/d5sc02544c" target="_blank" rel="noopener noreferrer" style="color:black;">
-Sauza-de la Vega, A.; <strong>Darù, A.</strong>; Nofz, S.; Gagliardi, L.* Designing Molecular Qubits: Computational Insights into First-Row and Group 6 Transition Metal Complexes.<h style="color:green;"><i> Chem. Sci.</i> <strong>2025</strong>.</a></h></p>
+Sauza-de la Vega, A.; <strong>Darù, A.</strong>; Nofz, S.; Gagliardi, L.* <span class="pub-title">Designing Molecular Qubits: Computational Insights into First-Row and Group 6 Transition Metal Complexes.</span><h style="color:green;"><i> Chem. Sci.</i> <strong>2025</strong>.</a></h></p>
 
 <p><a href="https://pubs.acs.org/doi/10.1021/jacs.4c16341" target="_blank" rel="noopener noreferrer" style="color:black;">
 Mao, J.; Jiang, N.; <strong>Darù, A.</strong>; Filatov, A. S.; Burch, J. E.; Hofmann, J.; Vornholt, S. M.; Chapman, K. W.; Anderson, J. S.*; Ferguson, A. L.* 
-<br>Structure and Synthesizability of Iron-Sulfur Metal-Organic Frameworks. <h style="color:green;"><i>J. Am. Chem. Soc.</i> <strong>2025</strong>.</a></h></br></p>
+<br><span class="pub-title">Structure and Synthesizability of Iron-Sulfur Metal-Organic Frameworks.</span> <h style="color:green;"><i>J. Am. Chem. Soc.</i> <strong>2025</strong>.</a></h></br></p>
 
 <p><a href="https://pubs.acs.org/doi/10.1021/acs.inorgchem.4c04431" target="_blank" rel="noopener noreferrer" style="color:black;">Kirlikovali, K. O.; Gómez-Torres, A.; Sauza-de la Vega, A.; <strong>Darù, A.</strong>; Krzyaniak, M. D.; Garg, P.; Malliakas, C. D.; Wasielewski, M. R.; Gagliardi, L.*; Farha, O. K.* 
-<br>Electronically Tunable Low-Valent Uranium Metallacarboranes. <h style="color:green;"><i>Inorg. Chem.</i> <strong>2025</strong>, 64, 4749-4760.</br></a></h></p>
+<br><span class="pub-title">Electronically Tunable Low-Valent Uranium Metallacarboranes.</span> <h style="color:green;"><i>Inorg. Chem.</i> <strong>2025</strong>, 64, 4749-4760.</br></a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/10.1021/acscentsci.4c01878" target="_blank" rel="noopener noreferrer" style="color:black;">Nguyen, L. H.; <strong>Darù, A.</strong>; Chheda, S.; 
 Alawadhi, A. H. ; Neumann, S. E.; Wang, L.; Bai, X.; Alawad, M. O.; Borgs, C.; Chayes, J.T.; Sauer, J.; Gagliardi, L.*; Yaghi, O.* 
-<br>Pinpointing the Onset of Water Harvesting in Reticular Frameworks from Structure. <h style="color:green;"><i>ACS Cent. Sci.</i> <strong>2025</strong>. </br></a></h></p>
+<br><span class="pub-title">Pinpointing the Onset of Water Harvesting in Reticular Frameworks from Structure.</span> <h style="color:green;"><i>ACS Cent. Sci.</i> <strong>2025</strong>. </br></a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/abs/10.1021/jacs.4c10718" target="_blank" rel="noopener noreferrer" style="color:black;">
 Yang, S.; Deng, M.; Daley, R. A.; <strong>Darù, A.</strong>;  Wolf, W. J.; George, D. T.; Ma, S.; Werley, B. K.; Samolova, E.; Bailey, J. B.; Gembicky, M.; Marshall, J.; Wisniewski, S.R.; Blackmond, D. G.;* Engle, K. M.* 
-Synthesis of Bisphosphine Mono-oxide Complexes through in-situ Reduction: Scope, Mechanism, and Catalytic Relevance. <br><h style="color:green;"><i>J. Am. Chem. Soc.</i> <strong>2024</strong>, 147, 409-425.</br></a></h></p>
+<span class="pub-title">Synthesis of Bisphosphine Mono-oxide Complexes through in-situ Reduction: Scope, Mechanism, and Catalytic Relevance.</span> <br><h style="color:green;"><i>J. Am. Chem. Soc.</i> <strong>2024</strong>, 147, 409-425.</br></a></h></p>
 
 <p><a href="https://pubs.rsc.org/en/Content/ArticleLanding/2024/SC/D4SC04880F" target="_blank" rel="noopener noreferrer" style="color:black;">Hertler, P. R.; Sauza-de la Vega, A.; <strong>Darù, A.</strong>; Sarkar, A.; Lewis, R. A.; Wu, G.; Gagliardi, L.*; Hayton, T. W.* 
-<br>A Homoleptic Fe(IV) Ketimide Complex with a Low-Lying Excited State. <h style="color:green;"><i>Chem. Sci.</i> <strong>2024</strong>, 15, 16559-16566 </br></a></h></p>
+<br><span class="pub-title">A Homoleptic Fe(IV) Ketimide Complex with a Low-Lying Excited State.</span> <h style="color:green;"><i>Chem. Sci.</i> <strong>2024</strong>, 15, 16559-16566 </br></a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/10.1021/jacs.4c01776" target="_blank" rel="noopener noreferrer" style="color:black;">
 Kunstelj, S.; <strong>Darù, A.</strong>; Sauza-de la Vega, A.; Stroscio, G. D.; Edwards, E.; Gagliardi, L.; Wuttig, A.* 
-<br>Competitive Valerate Binding Enables RuO2-Mediated Butene Electrosynthesis in Water. <h style="color:green;"><i>J. Am. Chem. Soc.</i> <strong>2024</strong>, 146, 20584-20593.</br></a></h></p>
+<br><span class="pub-title">Competitive Valerate Binding Enables RuO2-Mediated Butene Electrosynthesis in Water.</span> <h style="color:green;"><i>J. Am. Chem. Soc.</i> <strong>2024</strong>, 146, 20584-20593.</br></a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/10.1021/jacs.4c03726" target="_blank" rel="noopener noreferrer" style="color:black;">
-Jiang, N.; <strong>Darù, A.</strong>; Kunstelj, S.; Vitillo, J. G.; Czaikowski, A. Filatov, M. E.;  Wuttig, A.; Gagliardi, L.*; Anderson, J. S.* Catalytic, Spectroscopy, and Theoretical Studies of 
-<br>Fe4S4-based Coordination Polymers as CPET Mediators for Electrocatalytic CO2 Reduction. <h style="color:green;"><i>J. Am. Chem. Soc.</i> <strong>2024</strong>, 146, 12243-12252.</br></a></h></p>
+Jiang, N.; <strong>Darù, A.</strong>; Kunstelj, S.; Vitillo, J. G.; Czaikowski, A. Filatov, M. E.;  Wuttig, A.; Gagliardi, L.*; Anderson, J. S.* <span class="pub-title">Catalytic, Spectroscopy, and Theoretical Studies of 
+<br>Fe4S4-based Coordination Polymers as CPET Mediators for Electrocatalytic CO2 Reduction.</span> <h style="color:green;"><i>J. Am. Chem. Soc.</i> <strong>2024</strong>, 146, 12243-12252.</br></a></h></p>
 
 <p><a href="https://doi.org/10.1021/jacs.4c01860" target="_blank" rel="noopener noreferrer" style="color:black;">
-Wang, L.; <strong>Darù, A.</strong>; Jangid, B.; Chen, J-H.; Jiang, N.; Patel, S. N.; Gagliardi, L.; Anderson, J. S.* Aliovalent Substitution Tunes Physical Properties in a Conductive 
-<br>Bis(dithiolene) Two-Dimensional Metal-Organic Framework. <h style="color:green;"><i>J. Am. Chem. Soc.</i> <strong>2024</strong>, 146, 12063-12073.</br></a></h></p>
+Wang, L.; <strong>Darù, A.</strong>; Jangid, B.; Chen, J-H.; Jiang, N.; Patel, S. N.; Gagliardi, L.; Anderson, J. S.* <span class="pub-title">Aliovalent Substitution Tunes Physical Properties in a Conductive 
+<br>Bis(dithiolene) Two-Dimensional Metal-Organic Framework.</span> <h style="color:green;"><i>J. Am. Chem. Soc.</i> <strong>2024</strong>, 146, 12063-12073.</br></a></h></p>
 
 <p><a href="https://www.pnas.org/doi/abs/10.1073/pnas.2315447121" target="_blank" rel="noopener noreferrer" style="color:black;">
-Yu, J.; <strong>Darù, A.</strong>; Deng, M.; Blackmond, D. G.* Prebiotic access to enantioenriched amino acids via peptide-mediated transamination reactions. 
+Yu, J.; <strong>Darù, A.</strong>; Deng, M.; Blackmond, D. G.* <span class="pub-title">Prebiotic access to enantioenriched amino acids via peptide-mediated transamination reactions.</span> 
 <br><h style="color:green;"><i>PNAS</i>, <strong>2024</strong>, 121, e2315447121.</br></a></h></h></p>
     
 <p><a href="https://onlinelibrary.wiley.com/doi/10.1002/anie.202307674" target="_blank" rel="noopener noreferrer" style="color:black;">
 Kurandina, D.; Huang, B.; Xu, W.; Hanikel, N.; <strong>Darù, A.</strong>; Stroscio, G. D.; Wang, K.; Gagliardi, L.; Toste, F. D.; Yaghi O. M.*
-<br>A Porous Crystalline Nitrone-Linked Covalent Organic Framework. <h style="color:green;"><i>Angew. Chem. Int. Ed.</i> <strong>2023</strong>, 62, e202307674.</br></a></h></p>
+<br><span class="pub-title">A Porous Crystalline Nitrone-Linked Covalent Organic Framework.</span> <h style="color:green;"><i>Angew. Chem. Int. Ed.</i> <strong>2023</strong>, 62, e202307674.</br></a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/full/10.1021/acscatal.2c06201" target="_blank" rel="noopener noreferrer" style="color:black;">
-   de Gombert, A.; <strong>Darù, A.</strong>; Ahmed, T. S.; Haibach, M. C.; Li-Matsuura, R.; Yang, D.; Henry, R. F.; Cook, S. P.*; Shekhar, S.*; Blackmond, D. G.* Mechanistic Insight into Cu-Catalyzed C–N Coupling of Hindered Aryl Iodides and Anilines Using a Pyrrol-ol Ligand Enables Development of Mild and Homogeneous Reaction Conditions.
+   de Gombert, A.; <strong>Darù, A.</strong>; Ahmed, T. S.; Haibach, M. C.; Li-Matsuura, R.; Yang, D.; Henry, R. F.; Cook, S. P.*; Shekhar, S.*; Blackmond, D. G.* <span class="pub-title">Mechanistic Insight into Cu-Catalyzed C–N Coupling of Hindered Aryl Iodides and Anilines Using a Pyrrol-ol Ligand Enables Development of Mild and Homogeneous Reaction Conditions.</span>
   <br><h style="color:green;"><i>ACS Cat.</i> <strong>2023</strong>, 13, 2904-2915.</br></a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/10.1021/acscatal.2c03436" target="_blank" rel="noopener noreferrer" style="color:black;">
-   <strong>Darù, A.</strong>*; Martín-Fernández, C.; Harvey, J. N. Iron-catalyzed Kumada Cross-coupling Reaction Involving Fe8Me12 and Related Clusters: A Computational Study. 
+   <strong>Darù, A.</strong>*; Martín-Fernández, C.; Harvey, J. N. <span class="pub-title">Iron-catalyzed Kumada Cross-coupling Reaction Involving Fe8Me12 and Related Clusters: A Computational Study.</span> 
   <br><h style="color:green;"><i>ACS Cat.</i> <strong>2022</strong>, 12, 12678-12688.</br></a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/10.1021/acscatal.2c00231" target="_blank" rel="noopener noreferrer" style="color:black;">  
-  Hao, W.; Joe, C. L.; <strong>Darù, A.</strong>; Ayers, S.; Ramirez, A.; Sandhu, B.; Daley, R. A.; Chen, J.S.; Schmidt, M. A.*; Blackmond, D. G.* Kinetic and Thermodynamic Considerations in the Rh-Catalyzed Enantioselective Hydrogenation of 2-Pyridyl-Substituted Alkenes. <h style="color:green;"><i>ACS Cat.</i> <strong>2022</strong>, 12, 5961–5969.</a></h></p>
+  Hao, W.; Joe, C. L.; <strong>Darù, A.</strong>; Ayers, S.; Ramirez, A.; Sandhu, B.; Daley, R. A.; Chen, J.S.; Schmidt, M. A.*; Blackmond, D. G.* <span class="pub-title">Kinetic and Thermodynamic Considerations in the Rh-Catalyzed Enantioselective Hydrogenation of 2-Pyridyl-Substituted Alkenes.</span> <h style="color:green;"><i>ACS Cat.</i> <strong>2022</strong>, 12, 5961–5969.</a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/10.1021/acscatal.1c05061" target="_blank" rel="noopener noreferrer"  style="color:black;">
-  Hao, W.; Joe, C. L.; Ayers, S.; <strong>Darù, A.</strong>; Daley, R. A.; Domanski, M.; Chen, J. S.; Schmidt, M. A.*; Blackmond, D. G.* Ru-Catalyzed Enantioselective Hydrogenation of 2-Pyridyl Substituted Alkenes and Substrate-Mediated H/D Exchange. <h style="color:green;"><i>ACS Cat.</i> <strong>2022</strong>, 12, 1150-1160.</a></h></p>
+  Hao, W.; Joe, C. L.; Ayers, S.; <strong>Darù, A.</strong>; Daley, R. A.; Domanski, M.; Chen, J. S.; Schmidt, M. A.*; Blackmond, D. G.* <span class="pub-title">Ru-Catalyzed Enantioselective Hydrogenation of 2-Pyridyl Substituted Alkenes and Substrate-Mediated H/D Exchange.</span> <h style="color:green;"><i>ACS Cat.</i> <strong>2022</strong>, 12, 1150-1160.</a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/10.1021/jacs.1c03552" target="_blank" rel="noopener noreferrer" style="color:black;">
-  Legnani, L.; <strong>Darù, A.</strong>; Jones, A. X.; Blackmond, D. G.* Mechanistic Insight Into the Origin of Stereoselectivity in the Ribose-Mediated Strecker Synthesis of Alanine. 
+  Legnani, L.; <strong>Darù, A.</strong>; Jones, A. X.; Blackmond, D. G.* <span class="pub-title">Mechanistic Insight Into the Origin of Stereoselectivity in the Ribose-Mediated Strecker Synthesis of Alanine.</span> 
   <br><h style="color:green;"><i>J. Am. Chem. Soc.</i> <strong>2021</strong>, 143, 7852-7858.</br></a></h></p>
     
 <p><a href="https://chimia.ch/chimia/article/view/2020_467" target="_blank" rel="noopener noreferrer" style="color:black;">
-  Harvey, J. N.; <strong>Darù, A.</strong> Computational Chemistry and Non-noble Metal-catalyzed Crosscoupling Reaction Mechanisms. <h style="color:green;"><i>Chimia</i> <strong>2020</strong>, 74, 467-469.</a></h></p>
+  Harvey, J. N.; <strong>Darù, A.</strong> <span class="pub-title">Computational Chemistry and Non-noble Metal-catalyzed Crosscoupling Reaction Mechanisms.</span> <h style="color:green;"><i>Chimia</i> <strong>2020</strong>, 74, 467-469.</a></h></p>
     
-<p><a href="https://pubs.acs.org/doi/10.1021/acs.organomet.0c00060" target="_blank" rel="noopener noreferrer" style="color:black;"">
-  Pérez–García, P. M.; <strong>Darù, A.</strong>; Scheerder, A. R.; Lutz, M.; Harvey, J. N.*; Moret, M-E.* Oxidative Addition of Aryl Halides to a Triphosphine Ni(0) Center to Form Pentacoordinate Ni(II) Aryl Species. <h style="color:green;"><i>Organometallics</i> <strong>2020</strong>, 39, 1139-1144.</a></h></p>
+<p><a href="https://pubs.acs.org/doi/10.1021/acs.organomet.0c00060" target="_blank" rel="noopener noreferrer" style="color:black;">
+  Pérez–García, P. M.; <strong>Darù, A.</strong>; Scheerder, A. R.; Lutz, M.; Harvey, J. N.*; Moret, M-E.* <span class="pub-title">Oxidative Addition of Aryl Halides to a Triphosphine Ni(0) Center to Form Pentacoordinate Ni(II) Aryl Species.</span> <h style="color:green;"><i>Organometallics</i> <strong>2020</strong>, 39, 1139-1144.</a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/10.1021/acscatal.9b05049" target="_blank" rel="noopener noreferrer" style="color:black;">
-  Ploeger, M. L.; <strong>Darù, A.</strong>; Harvey, J. N.*; Hu, X.* Reductive Cleavage of Azoarene as a Key Step in Nickel-Catalyzed Amidation of Esters with Nitroarenes. <h style="color:green;">
+  Ploeger, M. L.; <strong>Darù, A.</strong>; Harvey, J. N.*; Hu, X.* <span class="pub-title">Reductive Cleavage of Azoarene as a Key Step in Nickel-Catalyzed Amidation of Esters with Nitroarenes.</span> <h style="color:green;">
   <br><i>ACS Cat.</i> <strong>2020</strong>, 10, 2845-2854.</br></a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/10.1021/acsomega.9b03578" target="_blank" rel="noopener noreferrer" style="color:black;">
-  <strong>Darù, A.</strong>; Hu, X.*; Harvey, J. N.* Iron-Catalyzed Reductive Coupling of Alkyl Iodides with Alkynes to Yield Cis-Olefins: Mechanistics Insights from Computation. 
+  <strong>Darù, A.</strong>; Hu, X.*; Harvey, J. N.* <span class="pub-title">Iron-Catalyzed Reductive Coupling of Alkyl Iodides with Alkynes to Yield Cis-Olefins: Mechanistics Insights from Computation.</span> 
   <br><h style="color:green;"><i>ACS Omega</i> <strong>2019</strong>, 5, 1586-1594.</br></a></h></p>
     
 <p><a href="https://pubs.rsc.org/en/content/articlelanding/2017/OB/C6OB02768G" rel="noopener noreferrer" target="_blank" style="color:black;">
-  Ríos-Gutiérrez, M.; <strong>Darù, A.</strong>;  Tejero, T.; Domingo, L. R.*; Merino, P.* A Molecular Electron Density Theory Study of the [3 + 2] Cycloaddition Reaction of Nitrones With 
-  <br>Ketenes. <h style="color:green;"><i>Org. Biomol. Chem.</i> <strong>2017</strong>, 15, 1618-1627.</br></a></h></p>
+  Ríos-Gutiérrez, M.; <strong>Darù, A.</strong>;  Tejero, T.; Domingo, L. R.*; Merino, P.* <span class="pub-title">A Molecular Electron Density Theory Study of the [3 + 2] Cycloaddition Reaction of Nitrones With 
+  <br>Ketenes.</span> <h style="color:green;"><i>Org. Biomol. Chem.</i> <strong>2017</strong>, 15, 1618-1627.</br></a></h></p>
     
 <p><a href="https://pubs.rsc.org/en/content/articlelanding/2016/RA/C6RA02638A" target="_blank" rel="noopener noreferrer" style="color:black;">
-  Roca-López, D.; <strong>Darù, A.</strong>; Tejero, T.; Merino, P.* Revisiting Oxime-Nitrone Tautomerism. Evidences of Nitrone Tautomer Participation in Oxime Nucleophilic Addition 
-  <br>Reactions. <h style="color:green;"><i>RSC Adv.</i> <strong>2016</strong>, 6, 22161-22173.</br></a></h></p>
+  Roca-López, D.; <strong>Darù, A.</strong>; Tejero, T.; Merino, P.* <span class="pub-title">Revisiting Oxime-Nitrone Tautomerism. Evidences of Nitrone Tautomer Participation in Oxime Nucleophilic Addition 
+  <br>Reactions.</span> <h style="color:green;"><i>RSC Adv.</i> <strong>2016</strong>, 6, 22161-22173.</br></a></h></p>
     
 <p><a href="https://pubs.acs.org/doi/10.1021/acs.joc.5b02645" target="_blank" rel="noopener noreferrer" style="color:black;">
-  <strong>Darù, A.</strong>; Roca-López, D.; Tejero, T.; Merino, P.* Revealing Stepwise Mechanisms in Dipolar Cycloaddition Reactions: Computational and Topological Study of the Reaction between Nitrones and Isocyanates <h style="color:green;"><i>J. Org. Chem.</i> <strong>2016</strong>, 81, 673-680.</a></h></p>
+  <strong>Darù, A.</strong>; Roca-López, D.; Tejero, T.; Merino, P.* <span class="pub-title">Revealing Stepwise Mechanisms in Dipolar Cycloaddition Reactions: Computational and Topological Study of the Reaction between Nitrones and Isocyanates</span> <h style="color:green;"><i>J. Org. Chem.</i> <strong>2016</strong>, 81, 673-680.</a></h></p>
     
 <p><a href="http://www.eurekaselect.com/article/70350" target="_blank" rel="noopener noreferrer" style="color:black;">
-  Matute, R.; García-Viñuales, S.; Hayes, H.; Ghirardello, M.; <strong>Darù, A.</strong>; Tejero, T.; Delso, I.; Merino, P.* Recent Advances in the Preparation of Enantiomerically Pure Hydroxylamines from Nitrones. <h style="color:green;"><i>Curr. Org. Synth.</i> <strong>2016</strong>, 13, 669-686.</a></h></p>
+  Matute, R.; García-Viñuales, S.; Hayes, H.; Ghirardello, M.; <strong>Darù, A.</strong>; Tejero, T.; Delso, I.; Merino, P.* <span class="pub-title">Recent Advances in the Preparation of Enantiomerically Pure Hydroxylamines from Nitrones.</span> <h style="color:green;"><i>Curr. Org. Synth.</i> <strong>2016</strong>, 13, 669-686.</a></h></p>
 
   </div>
 
