@@ -119,7 +119,7 @@
       text-align: center;
     }
 
-    /* ----- Picture + social icons around it ----- */
+
     .picture-wrapper {
       position: relative;
       display: inline-block;
@@ -164,12 +164,10 @@
       fill: currentColor;
     }
 
-    /* Position each icon along the right-side semicircle, half-overlapping the edge */
     .social-icon.s1 { left: 93.3%; top: 25%;  }   /* top-right (~60°) */
     .social-icon.s2 { left: 100%;  top: 50%;  }   /* right    (   0°) */
     .social-icon.s3 { left: 93.3%; top: 75%;  }   /* bottom-right (-60°) */
 
-    /* ----- Maroon "go to publications" button ----- */
     .maroon-btn {
       background-color: #800000;
       border: none;
@@ -189,12 +187,11 @@
       transform: translateY(-2px);
     }
 
-    /* ----- Publication titles (same maroon as the button above) ----- */
     .pub-title {
       color: #800000;
     }
 
-    /* ----- Scroll-down indicator (bottom-right) ----- */
+
     .scroll-indicator {
       position: fixed;
       right: 24px;
@@ -236,19 +233,18 @@
       50%      { transform: translateY(-8px); }
     }
 
-    /* ----- Spacing between the tool entries in the dark panel ----- */
+
     .tool {
       margin: 40px 0;
     }
 
     /* ----- Narrow screens / mobile ----- */
     @media (max-width: 900px) {
-      /* Stack the two panels: photo block first, tools block second */
       .row {
         flex-direction: column;
       }
 
-      /* Each panel is as tall as its content, so nothing spills out */
+
       .half {
         flex: 1 1 auto;
         width: 100%;
@@ -259,7 +255,6 @@
         padding: 20px 12px;
       }
 
-      /* Social icons drop into a row under the photo instead of overlapping it */
       .picture-wrapper {
         display: flex;
         flex-wrap: wrap;
@@ -284,7 +279,6 @@
         transform: scale(1.1);
       }
 
-      /* Publications sit right below the tools here, so the jump button is redundant */
       .publications-cta {
         display: none;
       }
@@ -317,7 +311,7 @@
 
 <body>
 
-  <!-- First Grid: About -->
+
   <div class="row">
     <div class="half green-bg">
       <div class="section">
@@ -379,8 +373,8 @@
 Behera, B. K.; Zheng, X.; Xie, H.; <strong>Darù, A.*</strong>; Zangeneh, D.; Patawah, B.; Maurya, M.; Doughan, I.; Kong, X.; Lata, N. P.; Sarkar, A. M.; Hofmann, J.; Kumar, A. S.; Kunstelj, Š.; Bryant, J. T.; Delferro, M.; Wuttig, A.; Chapman, K. W.; Segre, C.; Klie, R. F.; Getman, R. B.; Farha, O. K.; Gagliardi, L.; Glusac, K. D. <span class="pub-title">Electrocatalytic Hydrogenation with Nanoparticles Derived from a Cobalt Metal–Organic Framework.</span> <h style="color:green;"><i>J. Am. Chem. Soc. </i> <strong>2026</strong>.</a></h></p>
     
 <p><a href="https://doi.org/10.1021/jacs.6c07479" target="_blank" rel="noopener noreferrer" style="color:black;">
-<strong>Darù, A.*</strong>; Ling, J.; Wang. X.; Magdalenski, J. S.; Xie, H.; Farha, O. K.; Delferro, M.*; Anderson, J. S.*; Gagliardi, L.* <span class="pub-title">End-to-end discovery of MOFs for ambient CH4 adsorption.</span>
-<h style="color:green;"><i>J. Am. Chem. Soc. </i> <strong>2026</strong>.</a></h></p>
+<strong>Darù, A.*</strong>; Ling, J.; Wang. X.; Magdalenski, J. S.; Xie, H.; Farha, O. K.; Delferro, M.*; Anderson, J. S.*; Gagliardi, L.* 
+<br><span class="pub-title">End-to-end discovery of MOFs for ambient CH4 adsorption.</span><h style="color:green;"><i>J. Am. Chem. Soc. </i> <strong>2026</strong>.</br></a></h></p>
     
 <p><a href="https://onlinelibrary.wiley.com/doi/10.1002/smll.73636" target="_blank" rel="noopener noreferrer" style="color:black;">
 Tittel, J.; Knechtel, F.; Zaremba, O.; <strong>Darù, A.</strong>; Andreo, J.; Gagliardi, L.; Wuttke, S.; Ploetz, E.* <span class="pub-title">Unraveling Water Sorption in Single-Crystal MOFs: Insights from Spectroscopy and Modeling on the Role of Structure, Composition, and Guest Molecules.</span> 
